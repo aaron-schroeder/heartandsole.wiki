@@ -137,7 +137,7 @@ Refs
 The Strava API contains an endpoint that returns time series data for one of your activities as a list of dicts.
 
 If called successfully, the endpoint `/activities/$ID/streams` will return any available streams specified
-with the `keys` url query argument.
+with the `keys` url query parameter. The keys should be formatted as a comma-separated list eg `key1,key2,...`. 
 
 The possible keys are:
   - time
