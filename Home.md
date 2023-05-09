@@ -131,3 +131,31 @@ and no summary data to speak of.
 Refs
 - [GPX schema](https://www.topografix.com/GPX/1/1/gpx.xsd)
 - [Garmin's extensions of the GPX schema](https://www8.garmin.com/xmlschemas/TrackPointExtensionv2.xsd)
+
+### Strava API JSON response
+
+The Strava API contains an endpoint that returns time series data for one of your activities as a list of dicts.
+
+If called successfully, the endpoint `/activities/$ID/streams` will return any available streams specified
+with the `keys` url query argument.
+
+The possible keys are:
+  - time
+  - latlng
+  - distance
+  - altitude
+  - velocity_smooth
+  - heartrate
+  - cadence
+  - watts 
+  - temp
+  - moving 
+  - grade_smooth
+
+Each dict contains the time series name `stream["type"]` along with data points `stream["data"]` and some
+other metadata.
+
+Refs:
+  - https://developers.strava.com/docs/reference/#api-Streams-getActivityStreams
+  - https://developers.strava.com/docs/reference/#api-models-StreamSet
+  - https://developers.strava.com/docs/changelog/
