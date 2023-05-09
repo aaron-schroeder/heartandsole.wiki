@@ -34,13 +34,62 @@ every second, it is apparent when the device is paused. But if your device is se
 "Smart Recording" feature, there are variable amounts of time between trackpoints. Seeing a seven second gap could
 mean the device was paused during that time, or the device waited that long to record a new point. 
 
-I am working on a method for inferring device pauses in `.tcx` files, but for now, `heartandsole` assumes they
-do not exist. In general, the inconsistency between devices and files leads me to simply avoid pausing my 
-device during a workout - more data points are rarely a problem, and the data analysis goes easier if I 
-am certain I was not paused. I suggest you do the same! Or use `.fit` files, which are the industry standard.
-As a compromise, if you use `.tcx` files and you want to manually delineate stopped and moving periods: 
-when you would normally pause and restart your device, you could simply start a new lap when you stop 
-and start another lap when you begin again.
+I am working on a method for inferring device pauses in `.tcx` files, but for now, `heartandsole` 
+assumes they do not exist. In general, the inconsistency between devices and files leads me to 
+simply avoid pausing my device during a workout - more data points are rarely a problem, and the
+data analysis goes easier if I am certain I was not paused. I suggest you do the same! Or use `.fit` files, which are the industry standard. As a compromise, if you use `.tcx` files and you want to 
+manually delineate stopped and moving periods: when you would normally pause and restart your device,
+you could simply start a new lap when you stop, and start another lap when you begin again.
+
+If we think of TCX files as trees, the leaf nodes that occur over and overrepresent 
+sequences of data points. There are a few different types of data point nodes:
+- Trackpoint/
+  - Time
+  - Position/LatitudeDegrees
+  - Position/LongitudeDegrees
+  - AltitudeMeters
+  - DistanceMeters
+  - HeartRateBpm/Value
+  - Cadence
+  - SensorState
+    - Options: "Present", "Absent"
+  - Extensions/
+    - TPX/
+      - Speed
+      - RunCadence/
+      - Watts/
+      - Extensions/...
+    - ...
+- Coursepoint/
+  - Name
+  - Time
+  - Position/LatitudeDegrees
+  - Position/LongitudeDegrees
+  - AltitudeMeters
+  - PointType
+    - Options: "Generic", "Summit", "Valley", "Water", "Food", "Danger",  
+      "Left", "Right", ...
+  - Notes
+  - Extensions/...
+
+There area few different tree hierarchies that lead to these data points.
+They all start from a common root.
+- TrainingCenterDatabase/
+  - Folders/Courses/
+    - Track/Trackpoint
+    - Coursepoint
+  - Activities/
+    - Activity/Lap/Track/Trackpoint
+    - MultiSportSession/
+      - FirstSport/Activity/Lap/Track/Trackpoint
+      - NextSport/Activity/Lap/Track/Trackpoint
+  - Courses/
+    - Track/Trackpoint
+    - Coursepoint
+
+Refs
+- [TrainingCenterDatabase schema by Garmin](https://www8.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd)
+- [Garmin's own extensions of the TrainingCenterDatabase schema](https://www8.garmin.com/xmlschemas/ActivityExtensionv2.xsd)
 
 ### `.gpx` files
 
