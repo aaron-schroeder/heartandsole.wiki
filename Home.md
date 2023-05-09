@@ -105,3 +105,29 @@ GPS coordinates. In other words if your device doesn't have a GPS signal at the 
 recorded - even your heart rate and cadence. Also, typical `.gpx` files do not divide the activity into laps or
 indicate pauses. The `.gpx` file format is really bare-bones: just a few data fields recorded with each trackpoint,
 and no summary data to speak of.
+
+- *pt/
+  - ele
+  - time
+  - lat
+  - lon
+  - extensions/
+    - TrackPointExtension/
+      - hr
+      - cad
+      - speed
+      - ...
+    - ...
+  - name
+  - type
+  - link
+  - ...
+
+- GPX/
+  - wpt
+  - rte/rtept
+  - trk/trkseg/trkpt
+
+Refs
+- [GPX schema](https://www.topografix.com/GPX/1/1/gpx.xsd)
+- [Garmin's extensions of the GPX schema](https://www8.garmin.com/xmlschemas/TrackPointExtensionv2.xsd)
