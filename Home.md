@@ -1,4 +1,4 @@
-## Notes on File Formats
+## Data Format Reference
 
 ### `.fit` files
 
