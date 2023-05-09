@@ -1,4 +1,4 @@
-## Notes on Activity Files
+## Notes on File Formats
 
 ### `.fit` files
 
@@ -7,6 +7,33 @@ They have room for more summary data and more clearly explain what was going on 
 they record every button-press event: start, pause, resume, lap, stop. The richness of the recorded data
 allows `heartandsole` to index the trackpoints `DataFrame` by record number, lap, and "bout" (a term I coined
 to describe the time between hitting "start" and "pause").
+
+While there are many types of fit files, the following are the most relevant to this project.
+
+#### Activity
+
+##### [Hierarchy](https://developer.garmin.com/fit/file-types/activity#requiredmessages)
+- File ID (always first)
+- Activity > Session > Lap > Record
+  - Timestamp and at least one other value are required for each Record message.
+- Optional message types
+  - Device Info
+  - Event (start, stop, pause, ...)
+
+- https://developer.garmin.com/fit/file-types/activity
+- https://developer.garmin.com/fit/file-types/activity/#messagesequence
+
+#### Course
+
+##### [Hierarchy](https://developer.garmin.com/fit/file-types/course#requiredmessages)
+- File ID (always first)
+- Course > Lap > Record
+  - "The Record messages contain the latitude, longitude, altitude, and distance values that define the course."
+
+- https://developer.garmin.com/fit/file-types/course
+- https://developer.garmin.com/fit/file-types/course/#messagesequence
+
+#### Workout
 
 ### `.tcx` files
 
