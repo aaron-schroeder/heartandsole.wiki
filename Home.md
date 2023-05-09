@@ -9,31 +9,18 @@ allows `heartandsole` to index the trackpoints `DataFrame` by record number, lap
 to describe the time between hitting "start" and "pause").
 
 While there are many types of fit files, the following are the most relevant to this project.
+All fit files must begin with a File ID message.
 
-#### Activity
+- [Activity](https://developer.garmin.com/fit/file-types/activity#requiredmessages)
+  - Activity > Session > Lap > Record
+    - Timestamp and at least one other value are required for each Record message.
+- [Course](https://developer.garmin.com/fit/file-types/course#requiredmessages)
+  - Course > Lap > Record
+    - "The Record messages contain the latitude, longitude, altitude, and distance values that define the course."
 
-##### [Hierarchy](https://developer.garmin.com/fit/file-types/activity#requiredmessages)
-- File ID (always first)
-- Activity > Session > Lap > Record
-  - Timestamp and at least one other value are required for each Record message.
-- Optional message types
-  - Device Info
-  - Event (start, stop, pause, ...)
-
+Refs
 - https://developer.garmin.com/fit/file-types/activity
-- https://developer.garmin.com/fit/file-types/activity/#messagesequence
-
-#### Course
-
-##### [Hierarchy](https://developer.garmin.com/fit/file-types/course#requiredmessages)
-- File ID (always first)
-- Course > Lap > Record
-  - "The Record messages contain the latitude, longitude, altitude, and distance values that define the course."
-
-- https://developer.garmin.com/fit/file-types/course
-- https://developer.garmin.com/fit/file-types/course/#messagesequence
-
-#### Workout
+- https://developer.garmin.com/fit/file-types/workout
 
 ### `.tcx` files
 
